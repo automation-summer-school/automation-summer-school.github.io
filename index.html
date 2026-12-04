@@ -1,10 +1,648 @@
 <!DOCTYPE html>
-<html lang="en">
-  <head>
-    <meta charset="utf-8">
-    <title>Automation Summer School 2027</title>
-  </head>
-  <body>
-    <h1>Welcome to the 2nd Automation Summer School at JKU Linz</h1>
-  </body>
+<html lang="en-US">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>2nd Automation Summer School</title>
+<meta name="description" content="2nd Automation Summer School. Expanding Automation Science and Engineering.">
+<link rel="icon" type="image/png" href="assets/favicon.png">
+<link rel="apple-touch-icon" href="assets/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+:root { 
+	--bg: #0b1020;
+	--bg-soft: #111835;
+	--surface: #ffffff;
+	--surface-soft: #f6f7fb;
+	--border: #e4e7ef;
+	--text: #1a2238;
+	--text-muted: #5b6478;
+	--primary: #4338ca;
+	--primary-dark: #3730a3;
+	--accent: #06b6d4;
+	--accent-2: #a855f7;
+	--med: #e76f51;          /* Mediterranean / Málaga terracotta */
+	--med-soft: #f4a261;     /* warm sand */
+	--gradient: linear-gradient(135deg, #4338ca 0%, #7c3aed 45%, #06b6d4 100%);
+	--shadow-sm: 0 1px 2px rgba(15, 23, 42, .06);
+	--shadow: 0 4px 24px rgba(15, 23, 42, .08);
+	--radius: 14px;
+}
+
+* { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+	margin: 0;
+	font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+	font-size: 16px;
+	line-height: 1.7;
+	color: var(--text);
+	background: var(--surface-soft);
+	-webkit-font-smoothing: antialiased;
+	-moz-osx-font-smoothing: grayscale;
+}
+
+a { color: var(--primary); text-decoration: none; transition: color .15s ease; }
+a:hover { color: var(--accent); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; }
+
+/* ---------- HERO ---------- */
+.hero {
+	position: relative;
+	overflow: hidden;
+	color: #fff;
+	background: var(--bg);
+	padding: 88px 24px 96px;
+	isolation: isolate;
+}
+.hero::before {
+	content: "";
+	position: absolute;
+	inset: 0;
+	background:
+		radial-gradient(60% 60% at 15% 20%, rgba(124, 58, 237, .35), transparent 60%),
+		radial-gradient(50% 50% at 85% 30%, rgba(6, 182, 212, .28), transparent 65%),
+		radial-gradient(35% 45% at 90% 95%, rgba(231, 111, 81, .28), transparent 65%),
+		radial-gradient(40% 40% at 50% 100%, rgba(67, 56, 202, .35), transparent 60%);
+	z-index: -2;
+}
+.hero::after {
+	content: "";
+	position: absolute;
+	inset: 0;
+	background-image:
+		linear-gradient(rgba(255,255,255,.04) 1px, transparent 1px),
+		linear-gradient(90deg, rgba(255,255,255,.04) 1px, transparent 1px);
+	background-size: 48px 48px;
+	mask-image: radial-gradient(ellipse at center, black 40%, transparent 80%);
+	-webkit-mask-image: radial-gradient(ellipse at center, black 40%, transparent 80%);
+	z-index: -1;
+}
+.hero-inner {
+	max-width: 980px;
+	margin: 0 auto;
+	text-align: center;
+}
+.eyebrow {
+	display: inline-flex;
+	align-items: center;
+	gap: 8px;
+	font-family: "JetBrains Mono", ui-monospace, monospace;
+	font-size: 12px;
+	letter-spacing: .18em;
+	text-transform: uppercase;
+	color: #cbd5ff;
+	background: rgba(255,255,255,.06);
+	border: 1px solid rgba(255,255,255,.12);
+	padding: 6px 14px;
+	border-radius: 999px;
+	backdrop-filter: blur(8px);
+}
+.eyebrow .dot {
+	width: 6px; height: 6px; border-radius: 50%;
+	background: #06b6d4;
+	box-shadow: 0 0 10px #06b6d4;
+}
+
+/* "Part of MODELS '26" host card with the actual conference logo */
+.host-card {
+	display: inline-flex;
+	align-items: center;
+	gap: 16px;
+	padding: 10px 22px 10px 14px;
+	border-radius: 14px;
+	background: rgba(255,255,255,.92);
+	border: 1px solid rgba(255,255,255,.6);
+	color: #1a2238;
+	margin-bottom: 26px;
+	box-shadow: 0 14px 40px rgba(231, 111, 81, .18), 0 4px 14px rgba(0,0,0,.18);
+	transition: transform .15s ease, box-shadow .15s ease;
+	text-decoration: none;
+}
+.host-card:hover {
+	transform: translateY(-1px);
+	box-shadow: 0 18px 48px rgba(231, 111, 81, .28), 0 6px 18px rgba(0,0,0,.22);
+	text-decoration: none;
+	color: #1a2238;
+}
+.host-card img {
+	width: 56px;
+	height: 56px;
+	object-fit: contain;
+	display: block;
+}
+.host-card .text { display: flex; flex-direction: column; line-height: 1.2; text-align: left; }
+.host-card .label {
+	font-family: "JetBrains Mono", monospace;
+	font-size: 10px;
+	letter-spacing: .22em;
+	text-transform: uppercase;
+	color: var(--med);
+	font-weight: 600;
+}
+.host-card .wordmark {
+	font-family: "Space Grotesk", sans-serif;
+	font-weight: 700;
+	font-size: 1.1rem;
+	letter-spacing: -0.01em;
+	color: #1a2238;
+	margin-top: 2px;
+}
+.host-card .sub {
+	font-size: .78rem;
+	color: var(--text-muted);
+	margin-top: 2px;
+}
+@media (max-width: 560px) {
+	.host-card { padding: 8px 16px 8px 10px; gap: 12px; }
+	.host-card img { width: 44px; height: 44px; }
+	.host-card .wordmark { font-size: 1rem; }
+	.host-card .sub { display: none; }
+}
+.hero h1 {
+	font-family: "Space Grotesk", "Inter", sans-serif;
+	font-size: clamp(2.2rem, 5.5vw, 4rem);
+	line-height: 1.05;
+	font-weight: 700;
+	margin: 22px 0 8px;
+	letter-spacing: -0.02em;
+}
+.hero h1 .grad {
+	background: linear-gradient(90deg, #a5b4fc 0%, #67e8f9 50%, #c4b5fd 100%);
+	-webkit-background-clip: text;
+	background-clip: text;
+	color: transparent;
+}
+.hero h1 sup { font-size: .5em; vertical-align: super; }
+.hero .tagline {
+	margin: 0 auto;
+	max-width: 720px;
+	color: #d6dcef;
+	font-size: 1.05rem;
+}
+.hero .meta {
+	margin-top: 26px;
+	display: flex;
+	flex-wrap: wrap;
+	gap: 10px 14px;
+	justify-content: center;
+}
+.chip {
+	display: inline-flex;
+	align-items: center;
+	gap: 8px;
+	background: rgba(255,255,255,.07);
+	border: 1px solid rgba(255,255,255,.14);
+	padding: 8px 14px;
+	border-radius: 999px;
+	font-size: .9rem;
+	color: #e6ebff;
+	backdrop-filter: blur(8px);
+}
+.chip svg { opacity: .85; }
+.chip.warm {
+	background: rgba(231, 111, 81, .12);
+	border-color: rgba(244, 162, 97, .35);
+	color: #ffd9c8;
+}
+.chip.warm svg { color: var(--med-soft); opacity: 1; }
+.cta-row {
+	margin-top: 30px;
+	display: flex;
+	flex-wrap: wrap;
+	gap: 12px;
+	justify-content: center;
+}
+.btn {
+	display: inline-flex;
+	align-items: center;
+	gap: 8px;
+	padding: 12px 22px;
+	border-radius: 10px;
+	font-weight: 600;
+	font-size: .95rem;
+	transition: transform .15s ease, box-shadow .15s ease, background .15s ease;
+	border: 1px solid transparent;
+	cursor: pointer;
+}
+.btn-primary {
+	background: #fff;
+	color: var(--bg);
+	box-shadow: 0 8px 24px rgba(6, 182, 212, .25);
+}
+.btn-primary:hover { transform: translateY(-1px); text-decoration: none; box-shadow: 0 12px 28px rgba(6, 182, 212, .35); }
+.btn-ghost {
+	background: rgba(255,255,255,.06);
+	color: #fff;
+	border-color: rgba(255,255,255,.18);
+}
+.btn-ghost:hover { background: rgba(255,255,255,.12); text-decoration: none; color: #fff; }
+
+/* ---------- LAYOUT ---------- */
+.shell {
+	max-width: 1100px;
+	margin: 0 auto;
+	padding: 56px 24px 96px;
+	display: grid;
+	grid-template-columns: 220px minmax(0, 1fr);
+	gap: 56px;
+}
+@media (max-width: 880px) {
+	.shell { grid-template-columns: 1fr; gap: 24px; padding-top: 32px; }
+	.toc { position: static !important; }
+}
+
+/* ---------- TOC ---------- */
+.toc {
+	position: sticky;
+	top: 24px;
+	align-self: start;
+	font-size: .9rem;
+}
+.toc-title {
+	font-family: "JetBrains Mono", ui-monospace, monospace;
+	font-size: 11px;
+	letter-spacing: .2em;
+	text-transform: uppercase;
+	color: var(--text-muted);
+	margin-bottom: 10px;
+}
+.toc ul { list-style: none; padding: 0; margin: 0; border-left: 2px solid var(--border); }
+.toc li { margin: 0; }
+.toc a {
+	display: block;
+	padding: 7px 14px;
+	margin-left: -2px;
+	border-left: 2px solid transparent;
+	color: var(--text-muted);
+	font-weight: 500;
+}
+.toc a:hover { color: var(--primary); border-left-color: var(--primary); text-decoration: none; }
+
+/* ---------- ARTICLE ---------- */
+article { min-width: 0; }
+
+section.block {
+	background: var(--surface);
+	border: 1px solid var(--border);
+	border-radius: var(--radius);
+	padding: 32px 36px;
+	margin-bottom: 24px;
+	box-shadow: var(--shadow-sm);
+}
+@media (max-width: 600px) { section.block { padding: 24px 22px; } }
+
+section.block h2 {
+	font-family: "Space Grotesk", sans-serif;
+	font-size: 1.4rem;
+	font-weight: 700;
+	color: var(--text);
+	margin: 0 0 6px;
+	letter-spacing: -0.01em;
+	display: flex;
+	align-items: center;
+	gap: 12px;
+}
+section.block h2::before {
+	content: "";
+	width: 6px;
+	height: 22px;
+	border-radius: 3px;
+	background: var(--gradient);
+}
+.section-lede {
+	color: var(--text-muted);
+	margin: 0 0 18px;
+	font-size: .95rem;
+}
+
+article p { margin: 0 0 14px; }
+article ul, article ol { padding-left: 22px; margin: 8px 0 16px; }
+article li { margin: 6px 0; }
+article li::marker { color: var(--primary); }
+
+/* ---------- TWO-COL CARDS (topics, motivation) ---------- */
+.split {
+	display: grid;
+	grid-template-columns: 1fr 1fr;
+	gap: 16px;
+	margin-top: 8px;
+}
+@media (max-width: 720px) { .split { grid-template-columns: 1fr; } }
+
+.tile {
+	background: var(--surface-soft);
+	border: 1px solid var(--border);
+	border-radius: 12px;
+	padding: 20px 22px;
+	position: relative;
+	overflow: hidden;
+}
+.tile.full { grid-column: 1 / -1; }
+.tile h3 {
+	margin: 0 0 10px;
+	font-family: "Space Grotesk", sans-serif;
+	font-size: 1.05rem;
+	font-weight: 600;
+	color: var(--text);
+	display: flex;
+	align-items: center;
+	gap: 10px;
+}
+.tile h3 .tag {
+	font-family: "JetBrains Mono", monospace;
+	font-size: 10px;
+	letter-spacing: .15em;
+	text-transform: uppercase;
+	padding: 3px 8px;
+	border-radius: 4px;
+	background: rgba(67, 56, 202, .1);
+	color: var(--primary);
+}
+.tile.accent h3 .tag { background: rgba(6, 182, 212, .12); color: #0891b2; }
+.tile.violet h3 .tag { background: rgba(168, 85, 247, .12); color: #7e22ce; }
+.tile ul { margin: 6px 0 0; padding-left: 18px; }
+.tile li { font-size: .92rem; line-height: 1.55; color: #2c3550; }
+
+/* ---------- DATES ---------- */
+.dates {
+	display: grid;
+	grid-template-columns: repeat(3, 1fr);
+	gap: 14px;
+	margin: 8px 0 0;
+}
+@media (max-width: 720px) { .dates { grid-template-columns: 1fr; } }
+.date-card {
+	border: 1px solid var(--border);
+	border-radius: 12px;
+	padding: 20px;
+	background: var(--surface-soft);
+	position: relative;
+}
+.date-card .label {
+	font-family: "JetBrains Mono", monospace;
+	font-size: 11px;
+	letter-spacing: .15em;
+	text-transform: uppercase;
+	color: var(--text-muted);
+	margin-bottom: 6px;
+}
+.date-card .day {
+	font-family: "Space Grotesk", sans-serif;
+	font-size: 1.5rem;
+	font-weight: 700;
+	color: var(--text);
+	letter-spacing: -0.01em;
+}
+.date-card.primary {
+	background: linear-gradient(135deg, rgba(67, 56, 202, .07), rgba(6, 182, 212, .07));
+	border-color: rgba(67, 56, 202, .25);
+}
+.dates-note {
+	margin-top: 12px;
+	font-size: .85rem;
+	color: var(--text-muted);
+	font-family: "JetBrains Mono", monospace;
+}
+
+/* ---------- SUBMISSION CATEGORIES ---------- */
+.cats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin: 6px 0 18px; }
+@media (max-width: 720px) { .cats { grid-template-columns: 1fr; } }
+.cat {
+	border: 1px solid var(--border);
+	border-radius: 12px;
+	padding: 18px 20px;
+	background: var(--surface-soft);
+}
+.cat .pages {
+	font-family: "JetBrains Mono", monospace;
+	font-size: 11px;
+	color: var(--accent);
+	letter-spacing: .12em;
+	text-transform: uppercase;
+}
+.cat strong {
+	display: block;
+	margin: 6px 0 6px;
+	font-family: "Space Grotesk", sans-serif;
+	font-size: 1.05rem;
+	color: var(--text);
+}
+.cat p { margin: 0; font-size: .9rem; color: var(--text-muted); }
+
+/* ---------- CHAIRS ---------- */
+.chairs {
+	display: grid;
+	grid-template-columns: repeat(3, 1fr);
+	gap: 14px;
+}
+@media (max-width: 720px) { .chairs { grid-template-columns: 1fr; } }
+.chair {
+	background: var(--surface-soft);
+	border: 1px solid var(--border);
+	border-radius: 12px;
+	padding: 20px;
+	display: flex;
+	gap: 14px;
+	align-items: flex-start;
+}
+.avatar {
+	width: 44px;
+	height: 44px;
+	border-radius: 50%;
+	background: var(--gradient);
+	color: #fff;
+	display: grid;
+	place-items: center;
+	font-family: "Space Grotesk", sans-serif;
+	font-weight: 700;
+	font-size: 1rem;
+	flex: 0 0 44px;
+	letter-spacing: .02em;
+}
+.chair .name {
+	font-family: "Space Grotesk", sans-serif;
+	font-weight: 600;
+	color: var(--text);
+	display: block;
+	margin-bottom: 2px;
+}
+.chair .aff { font-size: .85rem; color: var(--text-muted); line-height: 1.45; }
+
+/* ---------- CALLOUT ---------- */
+.callout {
+	border-left: 4px solid var(--accent);
+	background: linear-gradient(90deg, rgba(6, 182, 212, .07), rgba(6, 182, 212, 0));
+	padding: 16px 20px;
+	border-radius: 8px;
+	margin: 10px 0 0;
+	font-size: .95rem;
+}
+.callout strong { color: var(--primary-dark); }
+
+/* ---------- TBA ---------- */
+.tba {
+	display: inline-flex;
+	align-items: center;
+	gap: 8px;
+	padding: 6px 12px;
+	border-radius: 6px;
+	background: rgba(168, 85, 247, .1);
+	color: #7e22ce;
+	font-family: "JetBrains Mono", monospace;
+	font-size: .8rem;
+	letter-spacing: .1em;
+}
+
+/* ---------- FOOTER ---------- */
+footer {
+	background: var(--bg);
+	color: #c8cfe6;
+	padding: 32px 24px;
+	text-align: center;
+	font-size: .9rem;
+	border-top: 3px solid;
+	border-image: linear-gradient(90deg, var(--primary) 0%, var(--accent) 50%, var(--med) 100%) 1;
+}
+footer a { color: #a5b4fc; }
+footer .footer-row {
+	display: inline-flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 10px;
+	justify-content: center;
+}
+footer .host-card.compact {
+	margin-bottom: 0;
+	padding: 6px 14px 6px 8px;
+	gap: 10px;
+	border-radius: 10px;
+}
+footer .host-card.compact img { width: 32px; height: 32px; }
+footer .host-card.compact .wordmark { font-size: .9rem; }
+footer .host-card.compact .label { font-size: 9px; }
+</style>
+</head>
+<body>
+
+<header class="hero">
+	<div class="hero-inner">
+		<a class="host-card" href="CASE website" aria-label="">
+			<img src="assets/models2026_logo.png" alt="MODELS 2026 logo" width="56" height="56">
+		</a>
+		<br>
+		<span class="eyebrow"><span class="dot"></span>Automation Summer School</span>
+		<h1>2<sup>nd</sup> Summer School on <span class="grad">Automation Science and Engineering</span></h1>
+		<p class="tagline">Where AI, digital twins, and automation meets</p>
+		<div class="meta">
+			<span class="chip warm">
+				<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+				Linz Austria &middot; 4&ndash;20 - 25 August, 2027
+			</span>
+			<span class="chip">
+				<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+				Applications due ?
+			</span>
+		</div>
+		<div class="cta-row">
+			<a class="btn btn-primary" href="https://easychair.org/conferences/?conf=quantummodeling2026">Submit on EasyChair &rarr;</a>
+			<a class="btn btn-ghost" href="#submission">Read the Call for Participation</a>
+		</div>
+	</div>
+</header>
+
+<div class="shell">
+
+	<nav class="toc" aria-label="Sections">
+		<div class="toc-title">On this page</div>
+		<ul>
+			<li><a href="#motivation">Motivation</a></li>
+			<li><a href="#objectives">Objectives</a></li>
+			<li><a href="#topics">Topics</a></li>
+			<li><a href="#submission">Application</a></li>
+			<li><a href="#open-access">Open Access</a></li>
+			<li><a href="#dates">Important Dates</a></li>
+			<li><a href="#program">Program</a></li>
+			<li><a href="#chairs">Organizers</a></li>
+			<li><a href="#pc">Speakers</a></li>
+		</ul>
+	</nav>
+
+	<article>
+
+		<section class="block" id="motivation">
+			<h2>Motivation</h2>
+		</section>
+
+		<section class="block" id="objectives">
+			<h2>Objectives</h2>
+			<p>Test</p>
+			<ol>
+				<li>test</li>
+			</ol>
+		</section>
+
+		<section class="block" id="topics">
+			<h2>Topics of the Summer School</h2>
+		</section>
+
+		
+		<section class="block" id="submission">
+			<h2>Application</h2>
+
+		</section>
+
+		
+		<section class="block" id="dates">
+			<h2>Important Dates</h2>
+			<div class="dates">
+				<div class="date-card primary">
+					<div class="label">Application Deadline</div>
+					<div class="day">?</div>
+				</div>
+				<div class="date-card">
+					<div class="label">Notification</div>
+					<div class="day">?</div>
+				</div>
+			</div>
+			<p class="dates-note">// All deadlines are 23:59h AoE (Anywhere on Earth)</p>
+		</section>
+
+		<section class="block" id="program">
+			<h2>Summer School Program</h2>
+			<p class="section-lede">The summer school is structured into.</p>
+		</section>
+
+		<section class="block" id="chairs">
+			<h2>Organizers</h2>
+			<div class="chairs">
+				<div class="chair">
+					<div class="avatar">MW</div>
+					<div>
+						<span class="name">Manuel Wimmer</span>
+						<span class="aff">Institute of Business Informatics — Software Engineering, Johannes Kepler University Linz, Austria</span>
+					</div>
+				</div>
+			</div>
+		</section>
+
+		<section class="block" id="pc">
+			<h2>Speakers</h2>
+			<ul>
+			</ul>
+		</section>
+
+	</article>
+</div>
+
+<footer>
+	<div class="footer-row">
+		<span>Automation Summer School</span>
+	</div>
+</footer>
+
+</body>
 </html>

@@ -1,638 +1,438 @@
 <!DOCTYPE html>
-<html lang="en-US">
+<html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>IEEE/RAS Automation Summer School</title>
-<meta name="description" content="2nd Automation Summer School. Expanding Automation Science and Engineering.">
-<link rel="icon" type="image/png" href="assets/favicon.png">
-<link rel="apple-touch-icon" href="assets/favicon.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
-<style>
-:root { 
-	--bg: #0b1020;
-	--bg-soft: #111835;
-	--surface: #ffffff;
-	--surface-soft: #f6f7fb;
-	--border: #e4e7ef;
-	--text: #1a2238;
-	--text-muted: #5b6478;
-	--primary: #4338ca;
-	--primary-dark: #3730a3;
-	--accent: #06b6d4;
-	--accent-2: #a855f7;
-	--med: #e76f51;          /* Mediterranean / Málaga terracotta */
-	--med-soft: #f4a261;     /* warm sand */
-	--gradient: linear-gradient(135deg, #4338ca 0%, #7c3aed 45%, #06b6d4 100%);
-	--shadow-sm: 0 1px 2px rgba(15, 23, 42, .06);
-	--shadow: 0 4px 24px rgba(15, 23, 42, .08);
-	--radius: 14px;
-}
-
-* { box-sizing: border-box; }
-
-html { scroll-behavior: smooth; }
-
-body {
-	margin: 0;
-	font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
-	font-size: 16px;
-	line-height: 1.7;
-	color: var(--text);
-	background: var(--surface-soft);
-	-webkit-font-smoothing: antialiased;
-	-moz-osx-font-smoothing: grayscale;
-}
-
-a { color: var(--primary); text-decoration: none; transition: color .15s ease; }
-a:hover { color: var(--accent); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; }
-
-/* ---------- HERO ---------- */
-.hero {
-	position: relative;
-	overflow: hidden;
-	color: #fff;
-	background: var(--bg);
-	padding: 88px 24px 96px;
-	isolation: isolate;
-}
-.hero::before {
-	content: "";
-	position: absolute;
-	inset: 0;
-	background:
-		radial-gradient(60% 60% at 15% 20%, rgba(124, 58, 237, .35), transparent 60%),
-		radial-gradient(50% 50% at 85% 30%, rgba(6, 182, 212, .28), transparent 65%),
-		radial-gradient(35% 45% at 90% 95%, rgba(231, 111, 81, .28), transparent 65%),
-		radial-gradient(40% 40% at 50% 100%, rgba(67, 56, 202, .35), transparent 60%);
-	z-index: -2;
-}
-.hero::after {
-	content: "";
-	position: absolute;
-	inset: 0;
-	background-image:
-		linear-gradient(rgba(255,255,255,.04) 1px, transparent 1px),
-		linear-gradient(90deg, rgba(255,255,255,.04) 1px, transparent 1px);
-	background-size: 48px 48px;
-	mask-image: radial-gradient(ellipse at center, black 40%, transparent 80%);
-	-webkit-mask-image: radial-gradient(ellipse at center, black 40%, transparent 80%);
-	z-index: -1;
-}
-.hero-inner {
-	max-width: 980px;
-	margin: 0 auto;
-	text-align: center;
-}
-.eyebrow {
-	display: inline-flex;
-	align-items: center;
-	gap: 8px;
-	font-family: "JetBrains Mono", ui-monospace, monospace;
-	font-size: 12px;
-	letter-spacing: .18em;
-	text-transform: uppercase;
-	color: #cbd5ff;
-	background: rgba(255,255,255,.06);
-	border: 1px solid rgba(255,255,255,.12);
-	padding: 6px 14px;
-	border-radius: 999px;
-	backdrop-filter: blur(8px);
-}
-.eyebrow .dot {
-	width: 6px; height: 6px; border-radius: 50%;
-	background: #06b6d4;
-	box-shadow: 0 0 10px #06b6d4;
-}
-
-/* "Part of MODELS '26" host card with the actual conference logo */
-.host-card {
-	display: inline-flex;
-	align-items: center;
-	gap: 16px;
-	padding: 10px 22px 10px 14px;
-	border-radius: 14px;
-	background: rgba(255,255,255,.92);
-	border: 1px solid rgba(255,255,255,.6);
-	color: #1a2238;
-	margin-bottom: 26px;
-	box-shadow: 0 14px 40px rgba(231, 111, 81, .18), 0 4px 14px rgba(0,0,0,.18);
-	transition: transform .15s ease, box-shadow .15s ease;
-	text-decoration: none;
-}
-.host-card:hover {
-	transform: translateY(-1px);
-	box-shadow: 0 18px 48px rgba(231, 111, 81, .28), 0 6px 18px rgba(0,0,0,.22);
-	text-decoration: none;
-	color: #1a2238;
-}
-.host-card img {
-	width: 56px;
-	height: 56px;
-	object-fit: contain;
-	display: block;
-}
-.host-card .text { display: flex; flex-direction: column; line-height: 1.2; text-align: left; }
-.host-card .label {
-	font-family: "JetBrains Mono", monospace;
-	font-size: 10px;
-	letter-spacing: .22em;
-	text-transform: uppercase;
-	color: var(--med);
-	font-weight: 600;
-}
-.host-card .wordmark {
-	font-family: "Space Grotesk", sans-serif;
-	font-weight: 700;
-	font-size: 1.1rem;
-	letter-spacing: -0.01em;
-	color: #1a2238;
-	margin-top: 2px;
-}
-.host-card .sub {
-	font-size: .78rem;
-	color: var(--text-muted);
-	margin-top: 2px;
-}
-@media (max-width: 560px) {
-	.host-card { padding: 8px 16px 8px 10px; gap: 12px; }
-	.host-card img { width: 44px; height: 44px; }
-	.host-card .wordmark { font-size: 1rem; }
-	.host-card .sub { display: none; }
-}
-.hero h1 {
-	font-family: "Space Grotesk", "Inter", sans-serif;
-	font-size: clamp(2.2rem, 5.5vw, 4rem);
-	line-height: 1.05;
-	font-weight: 700;
-	margin: 22px 0 8px;
-	letter-spacing: -0.02em;
-}
-.hero h1 .grad {
-	background: linear-gradient(90deg, #a5b4fc 0%, #67e8f9 50%, #c4b5fd 100%);
-	-webkit-background-clip: text;
-	background-clip: text;
-	color: transparent;
-}
-.hero h1 sup { font-size: .5em; vertical-align: super; }
-.hero .tagline {
-	margin: 0 auto;
-	max-width: 720px;
-	color: #d6dcef;
-	font-size: 1.05rem;
-}
-.hero .meta {
-	margin-top: 26px;
-	display: flex;
-	flex-wrap: wrap;
-	gap: 10px 14px;
-	justify-content: center;
-}
-.chip {
-	display: inline-flex;
-	align-items: center;
-	gap: 8px;
-	background: rgba(255,255,255,.07);
-	border: 1px solid rgba(255,255,255,.14);
-	padding: 8px 14px;
-	border-radius: 999px;
-	font-size: .9rem;
-	color: #e6ebff;
-	backdrop-filter: blur(8px);
-}
-.chip svg { opacity: .85; }
-.chip.warm {
-	background: rgba(231, 111, 81, .12);
-	border-color: rgba(244, 162, 97, .35);
-	color: #ffd9c8;
-}
-.chip.warm svg { color: var(--med-soft); opacity: 1; }
-.cta-row {
-	margin-top: 30px;
-	display: flex;
-	flex-wrap: wrap;
-	gap: 12px;
-	justify-content: center;
-}
-.btn {
-	display: inline-flex;
-	align-items: center;
-	gap: 8px;
-	padding: 12px 22px;
-	border-radius: 10px;
-	font-weight: 600;
-	font-size: .95rem;
-	transition: transform .15s ease, box-shadow .15s ease, background .15s ease;
-	border: 1px solid transparent;
-	cursor: pointer;
-}
-.btn-primary {
-	background: #fff;
-	color: var(--bg);
-	box-shadow: 0 8px 24px rgba(6, 182, 212, .25);
-}
-.btn-primary:hover { transform: translateY(-1px); text-decoration: none; box-shadow: 0 12px 28px rgba(6, 182, 212, .35); }
-.btn-ghost {
-	background: rgba(255,255,255,.06);
-	color: #fff;
-	border-color: rgba(255,255,255,.18);
-}
-.btn-ghost:hover { background: rgba(255,255,255,.12); text-decoration: none; color: #fff; }
-
-/* ---------- LAYOUT ---------- */
-.shell {
-	max-width: 1100px;
-	margin: 0 auto;
-	padding: 56px 24px 96px;
-	display: grid;
-	grid-template-columns: 220px minmax(0, 1fr);
-	gap: 56px;
-}
-@media (max-width: 880px) {
-	.shell { grid-template-columns: 1fr; gap: 24px; padding-top: 32px; }
-	.toc { position: static !important; }
-}
-
-/* ---------- TOC ---------- */
-.toc {
-	position: sticky;
-	top: 24px;
-	align-self: start;
-	font-size: .9rem;
-}
-.toc-title {
-	font-family: "JetBrains Mono", ui-monospace, monospace;
-	font-size: 11px;
-	letter-spacing: .2em;
-	text-transform: uppercase;
-	color: var(--text-muted);
-	margin-bottom: 10px;
-}
-.toc ul { list-style: none; padding: 0; margin: 0; border-left: 2px solid var(--border); }
-.toc li { margin: 0; }
-.toc a {
-	display: block;
-	padding: 7px 14px;
-	margin-left: -2px;
-	border-left: 2px solid transparent;
-	color: var(--text-muted);
-	font-weight: 500;
-}
-.toc a:hover { color: var(--primary); border-left-color: var(--primary); text-decoration: none; }
-
-/* ---------- ARTICLE ---------- */
-article { min-width: 0; }
-
-section.block {
-	background: var(--surface);
-	border: 1px solid var(--border);
-	border-radius: var(--radius);
-	padding: 32px 36px;
-	margin-bottom: 24px;
-	box-shadow: var(--shadow-sm);
-}
-@media (max-width: 600px) { section.block { padding: 24px 22px; } }
-
-section.block h2 {
-	font-family: "Space Grotesk", sans-serif;
-	font-size: 1.4rem;
-	font-weight: 700;
-	color: var(--text);
-	margin: 0 0 6px;
-	letter-spacing: -0.01em;
-	display: flex;
-	align-items: center;
-	gap: 12px;
-}
-section.block h2::before {
-	content: "";
-	width: 6px;
-	height: 22px;
-	border-radius: 3px;
-	background: var(--gradient);
-}
-.section-lede {
-	color: var(--text-muted);
-	margin: 0 0 18px;
-	font-size: .95rem;
-}
-
-article p { margin: 0 0 14px; }
-article ul, article ol { padding-left: 22px; margin: 8px 0 16px; }
-article li { margin: 6px 0; }
-article li::marker { color: var(--primary); }
-
-/* ---------- TWO-COL CARDS (topics, motivation) ---------- */
-.split {
-	display: grid;
-	grid-template-columns: 1fr 1fr;
-	gap: 16px;
-	margin-top: 8px;
-}
-@media (max-width: 720px) { .split { grid-template-columns: 1fr; } }
-
-.tile {
-	background: var(--surface-soft);
-	border: 1px solid var(--border);
-	border-radius: 12px;
-	padding: 20px 22px;
-	position: relative;
-	overflow: hidden;
-}
-.tile.full { grid-column: 1 / -1; }
-.tile h3 {
-	margin: 0 0 10px;
-	font-family: "Space Grotesk", sans-serif;
-	font-size: 1.05rem;
-	font-weight: 600;
-	color: var(--text);
-	display: flex;
-	align-items: center;
-	gap: 10px;
-}
-.tile h3 .tag {
-	font-family: "JetBrains Mono", monospace;
-	font-size: 10px;
-	letter-spacing: .15em;
-	text-transform: uppercase;
-	padding: 3px 8px;
-	border-radius: 4px;
-	background: rgba(67, 56, 202, .1);
-	color: var(--primary);
-}
-.tile.accent h3 .tag { background: rgba(6, 182, 212, .12); color: #0891b2; }
-.tile.violet h3 .tag { background: rgba(168, 85, 247, .12); color: #7e22ce; }
-.tile ul { margin: 6px 0 0; padding-left: 18px; }
-.tile li { font-size: .92rem; line-height: 1.55; color: #2c3550; }
-
-/* ---------- DATES ---------- */
-.dates {
-	display: grid;
-	grid-template-columns: repeat(3, 1fr);
-	gap: 14px;
-	margin: 8px 0 0;
-}
-@media (max-width: 720px) { .dates { grid-template-columns: 1fr; } }
-.date-card {
-	border: 1px solid var(--border);
-	border-radius: 12px;
-	padding: 20px;
-	background: var(--surface-soft);
-	position: relative;
-}
-.date-card .label {
-	font-family: "JetBrains Mono", monospace;
-	font-size: 11px;
-	letter-spacing: .15em;
-	text-transform: uppercase;
-	color: var(--text-muted);
-	margin-bottom: 6px;
-}
-.date-card .day {
-	font-family: "Space Grotesk", sans-serif;
-	font-size: 1.5rem;
-	font-weight: 700;
-	color: var(--text);
-	letter-spacing: -0.01em;
-}
-.date-card.primary {
-	background: linear-gradient(135deg, rgba(67, 56, 202, .07), rgba(6, 182, 212, .07));
-	border-color: rgba(67, 56, 202, .25);
-}
-.dates-note {
-	margin-top: 12px;
-	font-size: .85rem;
-	color: var(--text-muted);
-	font-family: "JetBrains Mono", monospace;
-}
-
-/* ---------- SUBMISSION CATEGORIES ---------- */
-.cats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin: 6px 0 18px; }
-@media (max-width: 720px) { .cats { grid-template-columns: 1fr; } }
-.cat {
-	border: 1px solid var(--border);
-	border-radius: 12px;
-	padding: 18px 20px;
-	background: var(--surface-soft);
-}
-.cat .pages {
-	font-family: "JetBrains Mono", monospace;
-	font-size: 11px;
-	color: var(--accent);
-	letter-spacing: .12em;
-	text-transform: uppercase;
-}
-.cat strong {
-	display: block;
-	margin: 6px 0 6px;
-	font-family: "Space Grotesk", sans-serif;
-	font-size: 1.05rem;
-	color: var(--text);
-}
-.cat p { margin: 0; font-size: .9rem; color: var(--text-muted); }
-
-/* ---------- CHAIRS ---------- */
-.chairs {
-	display: grid;
-	grid-template-columns: repeat(3, 1fr);
-	gap: 14px;
-}
-@media (max-width: 720px) { .chairs { grid-template-columns: 1fr; } }
-.chair {
-	background: var(--surface-soft);
-	border: 1px solid var(--border);
-	border-radius: 12px;
-	padding: 20px;
-	display: flex;
-	gap: 14px;
-	align-items: flex-start;
-}
-.avatar {
-	width: 44px;
-	height: 44px;
-	border-radius: 50%;
-	background: var(--gradient);
-	color: #fff;
-	display: grid;
-	place-items: center;
-	font-family: "Space Grotesk", sans-serif;
-	font-weight: 700;
-	font-size: 1rem;
-	flex: 0 0 44px;
-	letter-spacing: .02em;
-}
-.chair .name {
-	font-family: "Space Grotesk", sans-serif;
-	font-weight: 600;
-	color: var(--text);
-	display: block;
-	margin-bottom: 2px;
-}
-.chair .aff { font-size: .85rem; color: var(--text-muted); line-height: 1.45; }
-
-/* ---------- CALLOUT ---------- */
-.callout {
-	border-left: 4px solid var(--accent);
-	background: linear-gradient(90deg, rgba(6, 182, 212, .07), rgba(6, 182, 212, 0));
-	padding: 16px 20px;
-	border-radius: 8px;
-	margin: 10px 0 0;
-	font-size: .95rem;
-}
-.callout strong { color: var(--primary-dark); }
-
-/* ---------- TBA ---------- */
-.tba {
-	display: inline-flex;
-	align-items: center;
-	gap: 8px;
-	padding: 6px 12px;
-	border-radius: 6px;
-	background: rgba(168, 85, 247, .1);
-	color: #7e22ce;
-	font-family: "JetBrains Mono", monospace;
-	font-size: .8rem;
-	letter-spacing: .1em;
-}
-
-/* ---------- FOOTER ---------- */
-footer {
-	background: var(--bg);
-	color: #c8cfe6;
-	padding: 32px 24px;
-	text-align: center;
-	font-size: .9rem;
-	border-top: 3px solid;
-	border-image: linear-gradient(90deg, var(--primary) 0%, var(--accent) 50%, var(--med) 100%) 1;
-}
-footer a { color: #a5b4fc; }
-footer .footer-row {
-	display: inline-flex;
-	flex-wrap: wrap;
-	align-items: center;
-	gap: 10px;
-	justify-content: center;
-}
-footer .host-card.compact {
-	margin-bottom: 0;
-	padding: 6px 14px 6px 8px;
-	gap: 10px;
-	border-radius: 10px;
-}
-footer .host-card.compact img { width: 32px; height: 32px; }
-footer .host-card.compact .wordmark { font-size: .9rem; }
-footer .host-card.compact .label { font-size: 9px; }
-</style>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Automation Summer School 2027 · Intelligent Automation for a Sustainable Future · JKU Linz</title>
+    <meta name="description"
+          content="2nd IEEE RAS Automation Cluster Summer School on Intelligent Automation for a Sustainable Future: How Automation and AI can benefit from each other. 17–21 August 2027, Johannes Kepler University Linz and LIT Factory, Austria.">
+    <meta property="og:title" content="Automation Summer School 2027 · JKU Linz">
+    <meta property="og:description"
+          content="Intelligent Automation for a Sustainable Future: How Automation and AI can benefit from each other. 17–21 August 2027, Linz, Austria.">
+    <meta property="og:type" content="website">
+    <meta name="theme-color" content="#14283B">
+    <link rel="icon" type="image/svg+xml" href="CASE2027-logo-kit/svg/case2027-mark-color.svg">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&family=Montserrat:wght@600;700;800&display=swap"
+          rel="stylesheet">
+    <link rel="stylesheet" href="assets/css/style.css">
 </head>
 <body>
+<a class="skip-link" href="#main">Skip to content</a>
 
-<header class="hero">
-	<div class="hero-inner">
-		<span class="eyebrow"><span class="dot"></span>IEEE/RAS Automation Summer School</span>
-		<h1>2<sup>nd</sup>Summer School on <span class="grad">Automation Science and Engineering</span></h1>
-		<p class="tagline">Where AI, digital twins, and automation meets</p>
-		<div class="meta">
-			<span class="chip warm">
-				<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
-				Linz Austria &middot; 4&ndash;20 - 25 August, 2027
-			</span>
-			<span class="chip">
-				<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
-				Applications due ?
-			</span>
-		</div>
-	</div>
+<header class="site-header">
+    <div class="container header-inner">
+        <a class="brand-lockup" href="https://www.ieee-ras.org/technical-committees/automation-cluster/"
+           title="IEEE RAS Automation Cluster">
+            <img src="CASE2027-logo-kit/png/case2027-lockup-ieee-ras-color-small.png"
+                 srcset="CASE2027-logo-kit/png/case2027-lockup-ieee-ras-color-small.png 500w, CASE2027-logo-kit/png/case2027-lockup-ieee-ras-color.png 2000w"
+                 sizes="(max-width: 640px) 300px, 560px"
+                 width="2000" height="259"
+                 alt="IEEE CASE 2027 Linz, IEEE Robotics and Automation Society, IEEE">
+        </a>
+        <div class="host-logo">
+            <a class="jku-logo" href="https://www.jku.at/" title="Johannes Kepler University Linz">
+                <img src="assets/logos/jku-logo.svg" width="1022" height="490"
+                     alt="Johannes Kepler University Linz">
+            </a>
+        </div>
+    </div>
 </header>
+<nav class="site-nav" aria-label="Sections">
+    <ul>
+        <li><a href="#about">About</a></li>
+        <li><a href="#objectives">Objectives</a></li>
+        <li><a href="#format">Format</a></li>
+        <li><a href="#program">Program</a></li>
+        <li><a href="#apply">Apply</a></li>
+        <li><a href="#venue">Venue &amp; stay</a></li>
+        <li><a href="#organizers">Organizers</a></li>
+    </ul>
+</nav>
 
-<div class="shell">
+<main id="main">
 
-	<nav class="toc" aria-label="Sections">
-		<div class="toc-title">On this page</div>
-		<ul>
-			<li><a href="#motivation">Motivation</a></li>
-			<li><a href="#objectives">Objectives</a></li>
-			<li><a href="#topics">Topics</a></li>
-			<li><a href="#submission">Application</a></li>
-			<li><a href="#dates">Important Dates</a></li>
-			<li><a href="#program">Program</a></li>
-			<li><a href="#chairs">Organizers</a></li>
-			<li><a href="#pc">Speakers</a></li>
-		</ul>
-	</nav>
+    <!-- ===== Hero ===== -->
+    <div class="hero">
+        <div class="container">
+            <p class="eyebrow">2nd IEEE RAS Automation Cluster Summer School</p>
+            <h1>Intelligent Automation for a Sustainable Future</h1>
+            <p class="subtitle">How Automation and AI can benefit from each other</p>
+            <ul class="hero-facts">
+                <li><strong>When</strong>17–21 August 2027 (Tue–Sat)</li>
+                <li><strong>Where</strong>JKU Linz &amp; LIT Factory, Austria</li>
+                <li><strong>For</strong>PhD students &amp; early-career researchers</li>
+            </ul>
+            <div class="btn-row">
+                <a class="btn btn-primary" href="#apply">How to apply</a>
+                <a class="btn btn-outline" href="#program">Preliminary program</a>
+            </div>
+        </div>
+    </div>
 
-	<article>
+    <!-- ===== About ===== -->
+    <section id="about">
+        <div class="container">
+            <h2>About the school</h2>
+            <div class="prose">
+                <p class="section-lead">The 2027 IEEE RAS Summer School on Intelligent Automation for a Sustainable
+                    Future focuses on the design, operation, and evaluation of modern automation systems that address
+                    pressing sustainability challenges.</p>
+                <p>The program emphasizes intelligent, interconnected, and autonomous systems that combine traditional
+                    automation principles with advanced computational methods. Cooperative and connected autonomous
+                    agents are highlighted as a foundational paradigm, with particular attention to
+                    sustainability-driven objectives such as energy and computational efficiency, resource optimization,
+                    resilience, security, and long-term system adaptability.</p>
+                <p>The program places a selective but consistent emphasis on <strong>Artificial Intelligence
+                    (AI)</strong>, <strong>Digital Twins (DT)</strong> and <strong>robotics</strong> (including
+                    humanoids) as key enablers of intelligent automation. Integrating these technologies from a
+                    systems-engineering point of view into a novel production and logistics paradigm is a critical
+                    challenge. These concepts are embedded across lectures and laboratories rather than treated as
+                    isolated topics.</p>
+                <p>The school is held in Linz in connection with <a href="#case2027">IEEE CASE 2027</a>, the 23rd IEEE
+                    International Conference on Automation Science and Engineering.</p>
+            </div>
 
-		<section class="block" id="motivation">
-			<h2>Motivation</h2>
-		</section>
+            <h3>Scope and application domains</h3>
+            <ul class="chip-grid">
+                <li>Manufacturing and digitalized production systems</li>
+                <li>Logistics, supply chains, and warehouse automation</li>
+                <li>Energy systems and smart infrastructure</li>
+                <li>Building automation</li>
+                <li>Digital precision and regenerative agriculture</li>
+                <li>Mobility, transportation, and traffic management</li>
+                <li>Environmental monitoring and circular-economy applications</li>
+                <li>Healthcare and service systems</li>
+                <li>Smart city and smart land infrastructures</li>
+            </ul>
 
-		<section class="block" id="objectives">
-			<h2>Objectives</h2>
-			<p>Test</p>
-			<ol>
-				<li>test</li>
-			</ol>
-		</section>
+            <h3>Challenges and focus areas</h3>
+            <div class="prose">
+                <p>Integrating AI and advanced automation concepts, such as Digital Twins, into robotic and automated
+                    systems remains challenging, particularly in complex and heterogeneous operational environments. Key
+                    difficulties arise from:</p>
+                <ul class="tick-list">
+                    <li>System interoperability and seamless interaction among distributed components</li>
+                    <li>Data-related challenges, including limited availability, sparse or noisy datasets, and
+                        insufficient quality
+                    </li>
+                    <li>Lack of robust integration methodologies, standardized interfaces, and data-centric validation
+                        approaches
+                    </li>
+                    <li>Engineering reliable and secure autonomous systems</li>
+                    <li>Reproducibility and benchmarking of AI, robotics and automation systems</li>
+                    <li>Computationally efficient AI systems</li>
+                    <li>Digital twins consisting of heterogeneous technologies integrating different paradigms</li>
+                </ul>
+                <p>Although many individual technologies in AI, automation, and robotics are mature, scalable and
+                    sustainable, industrial deployment is still hindered by integration, security, and data-quality
+                    challenges, while new opportunities are emerging, such as generative AI as the currently most
+                    disruptive development.</p>
+                <p>The summer school addresses these issues by focusing on intelligent automation approaches that
+                    combine AI, data analytics, and model-based automation techniques, including Digital Twins. Digital
+                    Twins support real-time synchronization between physical and virtual systems, enable data-driven
+                    decision-making, and provide structured frameworks for handling sparse data, improving quality, and
+                    validating system behavior under realistic conditions. They can also be seen as an integration
+                    approach for model-based engineering and data-driven automation, further supporting Industrial
+                    DevOps approaches to manage the lifecycle of automation systems.</p>
+            </div>
 
-		<section class="block" id="topics">
-			<h2>Topics</h2>
-		</section>
+            <h3>What you will take away</h3>
+            <div class="prose">
+                <p>Through lectures and case studies delivered by experts from academia and industry, participants will
+                    gain practical insights into:</p>
+                <ul class="tick-list">
+                    <li>Integration frameworks for interoperable and scalable automation systems</li>
+                    <li>Data-aware automation strategies</li>
+                    <li>Best practices for combining AI, analytics, and automation technologies</li>
+                    <li>Best practices for Digital Twin applications in robotic and automation systems</li>
+                    <li>Best practices for engineering reliable and secure autonomous systems</li>
+                </ul>
+                <p>These insights will equip participants to design robotic and automation systems that are more
+                    reliable, scalable, and better aligned with sustainable industrial and societal needs.</p>
+            </div>
+        </div>
+    </section>
 
-		
-		<section class="block" id="submission">
-			<h2>Application</h2>
+    <!-- ===== Objectives ===== -->
+    <section id="objectives" class="alt">
+        <div class="container">
+            <h2>Objectives</h2>
+            <p class="section-lead">The school aims to foster advanced technical and scientific understanding of
+                intelligent automation systems that contribute to a sustainable future. Participants will:</p>
+            <div class="cards">
+                <div class="card">
+                    <h3>Foundations</h3>
+                    <ul class="tick-list">
+                        <li>Build a solid theoretical foundation in Digital Twin technologies</li>
+                        <li>Build a solid theoretical foundation in AI techniques and tools</li>
+                        <li>Explore the integration of AI techniques (machine learning, data analytics, simulation)
+                            within Digital Twin systems
+                        </li>
+                    </ul>
+                </div>
+                <div class="card">
+                    <h3>Practice</h3>
+                    <ul class="tick-list">
+                        <li>Develop practical skills through hands-on sessions, case studies, and real-world
+                            applications
+                        </li>
+                        <li>Get to know tools, platforms, and best practices for designing, implementing, and validating
+                            Digital Twin solutions
+                        </li>
+                        <li>Understand how DT and AI optimize processes, improve decision-making, and enable predictive
+                            and adaptive systems
+                        </li>
+                    </ul>
+                </div>
+                <div class="card">
+                    <h3>Perspective</h3>
+                    <ul class="tick-list">
+                        <li>Critically evaluate the strengths and limitations of AI- and DT-based automation in
+                            real-world contexts
+                        </li>
+                        <li>Collaborate across control engineering, computer science, and industrial engineering</li>
+                        <li>Apply sustainability-oriented design principles: lifecycle, energy efficiency, security, and
+                            resilience
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
 
-		</section>
+    <!-- ===== Format ===== -->
+    <section id="format">
+        <div class="container">
+            <h2>Format</h2>
+            <div class="cards cards-2">
+                <div class="card">
+                    <h3>Theory and practice</h3>
+                    <p>A balanced blend of lectures and labs: foundations in control, systems, and intelligent
+                        automation, including symbolic and subsymbolic AI techniques, plus software tools and methods
+                        for control strategies, coordination and management policies, diagnostics, and simulation-based
+                        validation and verification.</p>
+                </div>
+                <div class="card">
+                    <h3>Labs and equipment</h3>
+                    <p>Hands-on work with six-axis robots, mobile robots, and further production-system equipment to
+                        build physical and digital twins, using Digital Twin platforms, LLMs, and design-space
+                        exploration tools available at JKU Linz.</p>
+                </div>
+                <div class="card">
+                    <h3>LIT Factory case study</h3>
+                    <p>A larger case study in the Linz Institute of Technology (LIT) Factory, whose industry-scale
+                        machines are used to realize circular-economy use cases, along with guided tours of the
+                        factory.</p>
+                </div>
+                <div class="card">
+                    <h3>Evaluation</h3>
+                    <p>Based on active participation in lectures and labs, short quizzes (5–10 minutes), the lab group
+                        project and the LIT Factory case study, instructor feedback sessions, and a short final
+                        presentation of your project results to peers and instructors.</p>
+                </div>
+            </div>
+        </div>
+    </section>
 
-		
-		<section class="block" id="dates">
-			<h2>Important Dates</h2>
-			<div class="dates">
-				<div class="date-card primary">
-					<div class="label">Application Deadline</div>
-					<div class="day">?</div>
-				</div>
-				<div class="date-card">
-					<div class="label">Notification</div>
-					<div class="day">?</div>
-				</div>
-			</div>
-			<p class="dates-note">// All deadlines are 23:59h AoE (Anywhere on Earth)</p>
-		</section>
+    <!-- ===== Program ===== -->
+    <section id="program" class="alt">
+        <div class="container">
+            <h2>Preliminary program</h2>
+            <p class="section-lead">Five days of lectures, two lab days, and a social program in and around Linz.
+                Lecturers and topics will be announced here.</p>
+            <div class="table-wrap">
+                <table class="program">
+                    <caption>Preliminary schedule, subject to change.</caption>
+                    <thead>
+                    <tr>
+                        <th scope="col"><span class="visually-hidden">Time of day</span></th>
+                        <th scope="col">Tuesday<span>17 Aug</span></th>
+                        <th scope="col">Wednesday<span>18 Aug</span></th>
+                        <th scope="col">Thursday<span>19 Aug</span></th>
+                        <th scope="col">Friday<span>20 Aug</span></th>
+                        <th scope="col">Saturday<span>21 Aug</span></th>
+                    </tr>
+                    </thead>
+                    <tbody>
+                    <tr>
+                        <th scope="row">Morning</th>
+                        <td>Lecture 1</td>
+                        <td>Lecture 4</td>
+                        <td>Lecture 6</td>
+                        <td>Lecture 9</td>
+                        <td>Lecture 11</td>
+                    </tr>
+                    <tr>
+                        <th scope="row">Midday</th>
+                        <td>Lecture 2</td>
+                        <td>Lecture 5</td>
+                        <td>Lecture 7</td>
+                        <td>Lecture 10</td>
+                        <td class="social">Social event: Ars Electronica Future Lab tour</td>
+                    </tr>
+                    <tr>
+                        <th scope="row">Afternoon</th>
+                        <td>Lecture 3</td>
+                        <td class="lab">Lab Day 1</td>
+                        <td>Lecture 8</td>
+                        <td class="lab">Lab Day 2</td>
+                        <td class="empty">–</td>
+                    </tr>
+                    <tr>
+                        <th scope="row">Late afternoon</th>
+                        <td class="social">Social event: Industrial site visit</td>
+                        <td class="social">Social event: City tour</td>
+                        <td class="empty">–</td>
+                        <td class="empty">–</td>
+                        <td class="empty">–</td>
+                    </tr>
+                    <tr>
+                        <th scope="row">Evening</th>
+                        <td class="social">Welcome reception</td>
+                        <td>Discussion / networking</td>
+                        <td>Discussion / networking</td>
+                        <td>Discussion</td>
+                        <td>Wrap-up</td>
+                    </tr>
+                    </tbody>
+                </table>
+            </div>
+            <div class="legend" aria-hidden="true"><span class="l-lab">Lab</span><span
+                    class="l-social">Social program</span></div>
+        </div>
+    </section>
 
-		<section class="block" id="program">
-			<h2>Program</h2>
-			<p class="section-lede">The summer school is structured into.</p>
-		</section>
+    <!-- ===== Apply ===== -->
+    <section id="apply">
+        <div class="container">
+            <h2>Who can apply and how</h2>
+            <div class="prose">
+                <p class="section-lead">The summer school primarily targets <strong>PhD students</strong>. A limited
+                    number of places may be open to advanced MSc students and early-career researchers. Participants are
+                    selected based on their motivation letter and application documents.</p>
+            </div>
+            <div class="cards">
+                <div class="card">
+                    <h3>What to submit</h3>
+                    <ul class="tick-list">
+                        <li><strong>Motivation letter</strong> (max. 2 pages): your research interests, research
+                            experience, and how they relate to the school's topic.
+                        </li>
+                        <li><strong>Short academic CV</strong> (max. 2 pages): name; academic identifier (e.g. Google
+                            Scholar, ORCID, website); current position and institution; previous education and positions
+                            (academic or industry); research interests; up to 3 publications with DOI/URL; further
+                            research achievements.
+                        </li>
+                        <li><strong>Supporting letter</strong> (optional) from your PhD supervisor, study advisor, or
+                            similar.
+                        </li>
+                    </ul>
+                </div>
+                <div class="card">
+                    <h3>Submission</h3>
+                    <p>Applications are submitted via EasyChair. <span class="tba">Link coming soon</span></p>
+                    <!-- TODO: replace with EasyChair link -->
+                    <h3>Registration</h3>
+                    <p>Fees and registration for accepted participants will be announced here. <span class="tba">Details coming soon</span>
+                    </p>
+                    <h3>Important dates</h3>
+                    <p>Application deadline and notification dates will be announced here. <span
+                            class="tba">Coming soon</span></p>
+                </div>
+            </div>
+            <div class="prose" style="margin-top:28px">
+                <p>We explicitly welcome applications from students and researchers based in <strong>underrepresented
+                    regions and low- and middle-income countries</strong>. Building on positive experience with
+                    inclusive participation in previous IEEE RAS activities, including the RAS Video Challenge, the
+                    school aims to broaden global access to knowledge in intelligent automation and to strengthen
+                    exchange across diverse international research communities.</p>
+            </div>
+        </div>
+    </section>
 
-		<section class="block" id="chairs">
-			<h2>Organizers</h2>
-			<div class="chairs">
-				<div class="chair">
-					<div class="avatar">MW</div>
-					<div>
-						<span class="name">Manuel Wimmer</span>
-						<span class="aff">Johannes Kepler University Linz, Austria</span>
-					</div>
-				</div>
-			</div>
-		</section>
+    <!-- ===== Venue ===== -->
+    <section id="venue" class="alt">
+        <div class="container">
+            <h2>Venue and accommodation</h2>
+            <div class="cards">
+                <div class="card">
+                    <h3>Johannes Kepler University Linz</h3>
+                    <p>The school takes place on the <a href="https://www.jku.at/">JKU</a> campus in Linz, Austria, in
+                        modern teaching rooms with technical infrastructure provided by Science Park Linz, together with
+                        the laboratories, computational facilities, and research environments of the participating JKU
+                        institutes.</p>
+                </div>
+                <div class="card">
+                    <h3>LIT Factory</h3>
+                    <p>Participants get campus access to the <a href="https://www.jku.at/en/lit-factory/">Linz Institute
+                        of Technology (LIT) Factory</a>, with guided tours and hands-on activities that connect
+                        intelligent automation concepts with a real-world industrial environment.</p>
+                </div>
+                <div class="card">
+                    <h3>Accommodation</h3>
+                    <p>Rooms in a student residence close to campus are planned for participants. <span class="tba">Details coming soon</span>
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
 
-		<section class="block" id="pc">
-			<h2>Speakers</h2>
-			<ul>
-			</ul>
-		</section>
+    <!-- ===== Organizers ===== -->
+    <section id="organizers">
+        <div class="container">
+            <h2>Organizers</h2>
+            <ul class="people">
+                <li><span class="name">Birgit Vogel-Heuser</span><span class="aff">Technical University of Munich, Germany</span>
+                </li>
+                <li><span class="name">Manuel Wimmer</span><span
+                        class="aff">Johannes Kepler University Linz, Austria</span></li>
+                <li><span class="name">Mariagrazia Dotoli</span><span
+                        class="aff">Polytechnic University of Bari, Italy</span></li>
+                <li><span class="name">Maria Pia Fanti</span><span
+                        class="aff">Polytechnic University of Bari, Italy</span></li>
+                <li><span class="name">Fabio Bonsignorio</span><span class="aff">University of Zagreb, Faculty of Electrical Engineering and Computing, Croatia, and Heron Robots</span>
+                </li>
+                <li><span class="name">Angela Faragasso</span><span class="aff">University of Tokyo, Japan</span></li>
+                <li><span class="name">Bengt Lennartson</span><span class="aff">Chalmers University of Technology, Gothenburg, Sweden</span>
+                </li>
+                <li><span class="name">Ken Goldberg</span><span
+                        class="aff">University of California, Berkeley, USA</span></li>
+                <li><span class="name">Giorgio Rizzoni</span><span
+                        class="aff">The Ohio State University, Columbus, USA</span></li>
+                <li><span class="name">Fan-Tien Cheng</span><span
+                        class="aff">National Cheng Kung University, Taiwan</span></li>
+            </ul>
+        </div>
+    </section>
 
-	</article>
-</div>
+</main>
 
-<footer>
-	<div class="footer-row">
-		<span>IEEE/RAS Automation Summer School</span>
-	</div>
+<footer class="site-footer" id="case2027">
+    <div class="container">
+        <div class="footer-grid">
+            <div>
+                <a class="footer-lockup" href="https://www.ieee-ras.org/technical-committees/automation-cluster/"
+                   title="IEEE RAS Automation Cluster">
+                    <img src="CASE2027-logo-kit/png/case2027-lockup-ieee-ras-white-small.png" width="500" height="65"
+                         loading="lazy"
+                         alt="IEEE CASE 2027 Linz, IEEE Robotics and Automation Society, IEEE">
+                </a>
+            </div>
+            <div>
+                <p><strong>Automation Summer School 2027</strong><br>
+                    17–21 August 2027<br>
+                    Johannes Kepler University Linz &amp; LIT Factory, Austria</p>
+            </div>
+            <div>
+                <p>An activity of the <a href="https://www.ieee-ras.org/technical-committees/automation-cluster/">IEEE
+                    RAS Automation Cluster</a>, held in connection with IEEE CASE 2027 in Linz.</p>
+                <p>Contact: <span class="tba">coming soon</span></p>
+            </div>
+        </div>
+        <p class="small">© 2027 Automation Summer School organizers.</p>
+    </div>
 </footer>
 
 </body>

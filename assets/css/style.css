@@ -104,6 +104,7 @@ p {
 .site-header {
     background: var(--white);
 }
+
 .header-inner {
     display: flex;
     align-items: center;
@@ -123,6 +124,7 @@ p {
     display: flex;
     align-items: center;
 }
+
 .logo-placeholder {
     display: inline-flex;
     align-items: center;
@@ -146,6 +148,7 @@ p {
     border-top: 1px solid var(--line);
     border-bottom: 1px solid var(--line);
 }
+
 .site-nav ul {
     list-style: none;
     margin: 0 auto;
@@ -160,6 +163,7 @@ p {
 .site-nav ul::-webkit-scrollbar {
     display: none;
 }
+
 .site-nav a {
     display: block;
     padding: 10px 12px;
@@ -183,6 +187,7 @@ p {
     color: var(--white);
     padding: 72px 0 80px;
 }
+
 .hero .eyebrow {
     font-family: var(--head);
     font-weight: 600;
@@ -192,6 +197,7 @@ p {
     color: var(--danube);
     margin: 0 0 1rem;
 }
+
 .hero h1 {
     color: var(--white);
     font-size: clamp(2rem, 5vw, 3.2rem);
@@ -199,6 +205,7 @@ p {
     margin: 0 0 .75rem;
     max-width: 18ch;
 }
+
 .hero .subtitle {
     font-family: var(--head);
     font-weight: 600;
@@ -206,6 +213,7 @@ p {
     color: var(--limestone);
     margin: 0 0 2rem;
 }
+
 .hero-facts {
     display: flex;
     flex-wrap: wrap;
@@ -227,6 +235,7 @@ p {
     flex-wrap: wrap;
     gap: 12px;
 }
+
 .btn {
     display: inline-block;
     padding: 12px 22px;
@@ -286,6 +295,7 @@ section.alt {
     padding-left: 1.5rem;
     margin-bottom: .5rem;
 }
+
 .tick-list li::before {
     content: "";
     position: absolute;
@@ -305,6 +315,7 @@ section.alt {
     grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
     gap: 10px;
 }
+
 .chip-grid li {
     background: var(--white);
     border: 1px solid var(--line);
@@ -334,6 +345,7 @@ section.alt .chip-grid li {
         grid-template-columns: 1fr;
     }
 }
+
 .card {
     background: var(--white);
     border: 1px solid var(--line);
@@ -402,6 +414,7 @@ section.alt .tba {
     text-align: left;
     vertical-align: top;
 }
+
 .program thead th {
     background: var(--forest);
     color: var(--white);
@@ -577,4 +590,34 @@ section.alt .tba {
 
 .program td[rowspan] {
     vertical-align: middle;
+}
+
+
+/* Hero hierarchy: school name > topic > subtopic */
+.hero h1 {
+    font-size: clamp(2.1rem, 5.2vw, 3.5rem);
+    font-weight: 800;
+    line-height: 1.1;
+    letter-spacing: -.01em;
+    max-width: 20ch;
+    margin: 0 0 1.25rem;
+}
+
+.hero .topic {
+    font-family: var(--head);
+    font-weight: 700;
+    font-size: clamp(1.3rem, 2.8vw, 1.85rem);
+    line-height: 1.25;
+    color: var(--danube);
+    margin: 0 0 .5rem;
+}
+
+.hero .subtitle {
+    font-family: var(--body);
+    font-weight: 400;
+
+    font-size: clamp(1.05rem, 2vw, 1.25rem);
+    color: var(--limestone);
+    opacity: .9;
+    margin: 0 0 2.25rem;
 }
